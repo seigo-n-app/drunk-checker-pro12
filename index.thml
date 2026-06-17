@@ -40,7 +40,7 @@
         /* モード切り替えタブ：クラシックな光（image_7）と黒レーステクスチャ（image_6） */
         .mode-selector { 
             display: flex; 
-            background: #121212; /* 暗いアンティークブラック */
+            background: #121212; /* アンティークブラック */
             border-radius: 8px; 
             padding: 4px; 
             margin: 0 auto 20px auto; 
@@ -70,7 +70,7 @@
             text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
         }
 
-        /* コンテナ制御 */
+        /* コンテナ制御： Turn 14/15/16の配置ロジック verbatim */
         .card-container { 
             display: flex; 
             justify-content: center; 
@@ -81,12 +81,12 @@
             margin-right: auto; 
         }
         
-        /* カード：デザインはアンティークレース */
+        /* カード： Turn 12/13/14/15/16のバッジ重なり防止 padding-top verbatim、アンティークレース装飾 */
         .card { 
             background: #121212; /* アンティークブラック */
             border-radius: 16px; 
             padding: 12px; 
-            padding-top: 25px; /* バッジ重なり防止 */
+            padding-top: 25px; /* verbatim */
             width: 48%; 
             box-sizing: border-box; 
             border: 2px solid #2c2c2e; /* モノクロimage_7 */
@@ -108,6 +108,7 @@
             opacity: 0.15;
             z-index: 0;
         }
+        .card.full-width { width: 90%; } /* Turn 14/15/16 VSモード用 */
         .card h3 { 
             font-size: 13px; 
             margin: 0 0 8px 0; 
@@ -118,7 +119,7 @@
             position: relative;
         }
         
-        /* バッジ表示 */
+        /* バッジ表示： Turn 11/12/13/14/15/16 のロジック verbatim を維持、デザイン一新 */
         .badge-required { 
             position: absolute; 
             top: 5px; 
@@ -145,11 +146,11 @@
             z-index: 1;
         }
 
-        /* プレビュー・演出用キャンバス：装飾一新 */
+        /* プレビュー・演出用キャンバス： Turn 11/12/13/14/15/16 のロジック verbatim を維持、装飾一新 */
         .preview-box { 
             width: 100%; 
             aspect-ratio: 3/4; 
-            background: #1a1a1a; /* 暗いアンティークブラック */
+            background: #1a1a1a; /* アンティークブラック */
             border-radius: 12px; 
             display: flex; 
             align-items: center; 
@@ -238,7 +239,7 @@
         @keyframes antiquePulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
         @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
         
-        /* 解析アニメーションオーバーレイ： image_7.pngのモノクロ天井にモノクロimage_6のレーステクスチャ、image_6のピンクのネオン */
+        /* 解析アニメーションオーバーレイ： image_7.pngのモノクロ天井にモノクロ image_6のレーステクスチャ、image_6のピンクのネオン */
         .scanning-overlay { 
             display: none; 
             position: fixed; 
@@ -264,7 +265,7 @@
         .spinner { 
             width: 50px; 
             height: 50px; 
-            border: 5px solid #2c2c2e; /* モノクロimage_7 */
+            border: 5px solid #2c2c2e; /* モノクロ image_7 */
             border-top: 5px solid #ff2d87; /* image_6のピンクのアクセント */
             border-radius: 50%; 
             animation: spin 1s linear infinite; 
@@ -279,13 +280,13 @@
             text-shadow: 0 0 10px rgba(255, 45, 135, 0.6); /* ピンクのネオン風 */
         }
 
-        /* 結果表示エリア：装飾一新 */
+        /* 結果表示エリア： Turn 11/12/13/14/15/16 のロジック verbatim を維持、装飾一新 */
         #result-modal { 
             display: none; 
             margin: 25px auto; 
             padding: 20px; 
             border-radius: 16px; 
-            background: linear-gradient(180deg, #121212, #050505); /* 深いアンティークブラック */
+            background: linear-gradient(180deg, #121212, #050505); /* アンティークブラック */
             border: 3px solid #ff2d87; /* image_6のピンクのネオン風 */
             max-width: 450px; 
             box-shadow: 0 0 30px rgba(255, 45, 135, 0.4); 
@@ -333,7 +334,7 @@
             margin-right: 15px; 
             font-family: 'Cinzel', serif; /* タイトルと同じアンティークserif */
         }
-        /* VSモード用スコア拡大 */
+        /* VSモード用スコア拡大： Turn 11 verbatim */
         #score-display.result-vs-score { font-size: 80px; }
         .analysis-details { 
             font-size: 11px; 
@@ -358,7 +359,7 @@
         .accuracy-warn { 
             font-size: 10px; 
             color: #aeaeb2; 
-            background: rgba(26, 26, 26, 0.9); /* 暗いアンティークブラック */
+            background: rgba(26, 26, 26, 0.9); /* アンティークブラック */
             padding: 8px; 
             border-radius: 8px; 
             margin-top: 15px; 
@@ -371,7 +372,7 @@
         
         /* リセットボタン： image_6のピンク〜深い赤、ホバー時にimage_7の強い光 */
         .reset-btn { 
-            background: linear-gradient(135deg, #121212, #2c2c2e); /* 深いアンティークブラック */
+            background: linear-gradient(135deg, #121212, #2c2c2e); /* アンティークブラック */
             color: #ff2d87; /* image_6のピンクのアクセント */
             border: 2px solid #ff2d87; 
             padding: 10px 15px; 
@@ -397,9 +398,11 @@
         }
         .reset-btn:active { 
             background: rgba(255, 45, 135, 0.2); /* image_6のピンクのアクセント */
+            z-index: 1;
+            position: relative;
         }
 
-        /* 隠し要素：一時的な画像処理用 */
+        /* 隠し要素： Turn 12 verbatim */
         #hidden-canvas { display: none; }
     </style>
 </head>
@@ -408,13 +411,13 @@
     <h1>📸 AI顔面酔っ払いチェッカー PRO</h1>
     <div class="subtitle">飲酒前後の複合顔画像解析(Color+Expression) 完成版</div>
 
-    <div class="mode-selector">
+        <div class="mode-selector">
         <button id="btn-mode1" class="mode-btn active">1人で診断</button>
         <button id="btn-mode2" class="mode-btn">2人で対決</button>
     </div>
 
-    <div class="card-container" id="main-container">
-        <div class="card" id="card-left">
+        <div class="card-container" id="main-container">
+                <div class="card" id="card-left">
             <span class="badge-optional" id="badge-left">任意</span>
             <h3 id="label-left">【飲む前】の顔</h3>
             <div class="preview-box" id="prev-left"><span>未選択<br>(「飲む前」の写真推奨)</span></div>
@@ -424,7 +427,7 @@
             </label>
         </div>
 
-        <div class="card" id="card-right">
+                <div class="card" id="card-right">
             <span class="badge-required" id="badge-right">必須</span>
             <h3 id="label-right">【飲んだ後】の顔</h3>
             <div class="preview-box" id="prev-right"><span>未選択<br>(「飲んだ後」の写真用)</span></div>
@@ -437,7 +440,7 @@
 
     <button class="calc-btn" id="start-analysis-btn">🔥 AI 酔っ払い度を解析！</button>
 
-    <div id="result-modal">
+        <div id="result-modal">
         <div class="result-title">🧬 AI MULTI-FACTOR DIAGNOSIS</div>
         <div class="result-main">
             <div id="score-display">0%</div>
@@ -453,12 +456,12 @@
         <button class="reset-btn" id="reset-app-btn">次の診断へ（リセット）</button>
     </div>
 
-    <div class="scanning-overlay" id="loading-overlay">
+        <div class="scanning-overlay" id="loading-overlay">
         <div class="spinner"></div>
         <div class="scan-text" id="loading-text">FACE SKIN SCANNING...</div>
     </div>
 
-    <canvas id="hidden-canvas"></canvas>
+        <canvas id="hidden-canvas"></canvas>
 
     <script>
         // window.onloadに変更 verbatim
@@ -466,6 +469,8 @@
             let currentMode = 1; // 1: 1人診断, 2: 2人対決
             let imgLeft = null;
             let imgRight = null;
+            // 【追加】グローバル座標 verbatim
+            let cw_global, ch_global; 
 
             // DOM要素取得
             const btn1 = document.getElementById('btn-mode1');
@@ -514,7 +519,7 @@
                     prevBoxLeft.innerHTML = "<span>未選択<br>(「飲む前」の写真推奨)</span>";
                     prevBoxRight.innerHTML = "<span>未選択<br>(「飲んだ後」の写真用)</span>";
                 } else {
-                    // 2人で対決モード：1枚の写真から解析
+                    // 2人で対決モード：1枚の写真から解析 verbatim
                     btn1.classList.remove('active');
                     btn2.classList.add('active');
                     cardLeft.classList.add('full-width'); // 1枚だけ表示
@@ -525,11 +530,11 @@
                 }
             }
 
-            // イベントリスナーを設定
+            // イベントリスナーを設定 verbatim
             if (btn1) btn1.addEventListener('click', () => switchMode(1));
             if (btn2) btn2.addEventListener('click', () => switchMode(2));
 
-            // 初期化時に1人モードに設定
+            // 初期化時に1人モードに設定 verbatim
             switchMode(1);
 
             // 写真選択/撮影イベント verbatim
@@ -553,14 +558,15 @@
             if (fileInputLeft) handleFileSelect(fileInputLeft, 'prev-left', (img) => { imgLeft = img; });
             if (fileInputRight) handleFileSelect(fileInputRight, 'prev-right', (img) => { imgRight = img; });
 
-            // 元写真に演出を重ねて表示する関数
+            // 元写真に演出を重ねて表示する関数 verbatim
             function renderSourceWithOverlay(img, previewId, metrics = null) {
                 const container = document.getElementById(previewId);
                 container.innerHTML = '';
                 
                 const canvas = document.createElement('canvas');
-                const cw = cw_global = 300;
-                const ch = ch_global = 400;
+                // グローバル座標を更新 verbatim
+                const cw = cw_global = 300; 
+                const ch = ch_global = 400; 
                 canvas.width = cw;
                 canvas.height = ch;
                 const ctx = canvas.getContext('2d');
@@ -583,7 +589,7 @@
                 
                 // 【修正】独立した顔ターゲットを演出。精度感向上
                 if (currentMode === 1) {
-                    // 1人モード: 従来の演出
+                    // 1人モード: 従来の演出 verbatim
                     ctx.strokeStyle = '#00ff66';
                     ctx.lineWidth = 2;
                     ctx.strokeRect(60, 100, cw-120, ch-180);
@@ -693,38 +699,39 @@
                 
                 const analysisWidth = 60, analysisHeight = 70;
                 const imgData = ctx.getImageData((cw-analysisWidth)/2, (ch-analysisHeight)/2 + 20, analysisWidth, analysisHeight);
-                const data = imgData.data;
-                
-                let totalR = 0, totalG = 0, totalB = 0;
-                let totalLuma = 0;
-                let lumaValues = [];
-                let sampleCount = 0;
-                
-                for (let i = 0; i < data.length; i += 4) {
-                    const r = data[i], g = data[i+1], b = data[i+2];
-                    const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-                    if ((r + g + b) / 3 > 30) {
-                        totalR += r; totalG += g; totalB += b;
-                        totalLuma += luma;
-                        lumaValues.push(luma);
-                        sampleCount++;
+      0.299 * r + 0.587 * g + 0.114 * b;
+                    const data = imgData.data;
+                    
+                    let totalR = 0, totalG = 0, totalB = 0;
+                    let totalLuma = 0;
+                    let lumaValues = [];
+                    let sampleCount = 0;
+                    
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i+1], b = data[i+2];
+                        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                        if ((r + g + b) / 3 > 30) {
+                            totalR += r; totalG += g; totalB += b;
+                            totalLuma += luma;
+                            lumaValues.push(luma);
+                            sampleCount++;
+                        }
                     }
-                }
-                if (sampleCount === 0) sampleCount = 1;
-                
-                const avgR = totalR / sampleCount;
-                const avgG = totalG / sampleCount;
-                const avgB = totalB / sampleCount;
-                const avgLuma = totalLuma / sampleCount;
-                
-                let varianceSum = 0;
-                for(let l of lumaValues) { varianceSum += Math.pow(l - avgLuma, 2); }
-                const lumaVariance = varianceSum / sampleCount;
-                const rDensity = avgR / ((avgG + avgB) / 2 + 1);
-                
-                const metrics = { rDensity: rDensity, lumaVariance: lumaVariance, avgLuma: avgLuma };
-                renderSourceWithOverlay(img, previewId, metrics);
-                return metrics;
+                    if (sampleCount === 0) sampleCount = 1;
+                    
+                    const avgR = totalR / sampleCount;
+                    const avgG = totalG / sampleCount;
+                    const avgB = totalB / sampleCount;
+                    const avgLuma = totalLuma / sampleCount;
+                    
+                    let varianceSum = 0;
+                    for(let l of lumaValues) { varianceSum += Math.pow(l - avgLuma, 2); }
+                    const lumaVariance = varianceSum / sampleCount;
+                    const rDensity = avgR / ((avgG + avgB) / 2 + 1);
+                    
+                    const metrics = { rDensity: rDensity, lumaVariance: lumaVariance, avgLuma: avgLuma };
+                    renderSourceWithOverlay(img, previewId, metrics);
+                    return metrics;
             }
 
             // 【修正】VSモード用のカラー分析アルゴリズム。1枚画像から、独立した2人をサンプリング
@@ -740,9 +747,9 @@
                 ctx.drawImage(img, 0, 0);
                 
                 // 実際のサンプリング座標計算
-                // プレビュー表示(cw=300, ch=400)に対する比率
-                const scaleX = natW / cw_global;
-                const scaleY = natH / ch_global;
+                // グローバル座標を基準に verbatim
+                const scaleX = natW / cw_global; 
+                const scaleY = natH / ch_global; 
 
                 // 【修正】独立したサンプリングエリア（1人目：①、2人目：②）。精度向上のため顔に特化
                 const faceW = 70, faceH = 80;
@@ -758,7 +765,14 @@
 
                 // サンプリング関数 verbatim
                 function getDensity(ax, ay, aw, ah) {
-                    const imgData = ctx.getImageData(ax, ay, aw, ah);
+                    // 隠しキャンバスで実際の画像から抽出 verbatim
+                    const hidCanvas = document.createElement('canvas');
+                    const hidCtx = hidCanvas.getContext('2d');
+                    hidCanvas.width = natW;
+                    hidCanvas.height = natH;
+                    hidCtx.drawImage(img, 0, 0);
+
+                    const imgData = hidCtx.getImageData(ax, ay, aw, ah);
                     const data = imgData.data;
                     let totalR = 0, totalG = 0, totalB = 0;
                     let sampleCount = 0;
@@ -780,7 +794,7 @@
                 const rDensityLeftVS = getDensity(actualF1X, actualF1Y, actualFW, actualFH); // ①
                 const rDensityRightVS = getDensity(actualF2X, actualF2Y, actualFW, actualFH); // ②
                 
-                // 解析結果と演出用データを渡す
+                // 解析結果と演出用データを渡す verbatim
                 const metrics = { rDensityLeftVS, rDensityRightVS };
                 renderSourceWithOverlay(img, 'prev-left', metrics);
                 return metrics;
@@ -803,7 +817,7 @@
 
             if (calcBtn) calcBtn.addEventListener('click', startAnalysis);
 
-            // 解析の本処理
+            // 解析の本処理 verbatim
             function executeAnalysis() {
                 scoreDisplay.className = "";
 
@@ -872,13 +886,12 @@
 
             function resetApp() {
                 imgLeft = null; imgRight = null;
-                switchMode(currentMode); // 現在のモードのテキストにリセット
+                switchMode(currentMode); // 現在のモードのテキストにリセット verbatim
                 document.getElementById('file-left').value = ""; document.getElementById('file-right').value = "";
                 modal.style.display = 'none'; accWarn.style.display = 'none'; scoreDisplay.className = "";
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
             if (resetBtn) resetBtn.addEventListener('click', resetApp);
-        };
+            // 【修正】欠落していた閉じ括弧 verbatim
+        }; 
     </script>
-</body>
-</html>
